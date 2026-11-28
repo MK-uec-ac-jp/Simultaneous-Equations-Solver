@@ -1,0 +1,96 @@
+#include<iostream>
+#include<vector>
+#include<cassert>
+#include<random>
+#include "solve.hpp"
+
+using namespace std;
+using Matrix=vector<vector<double>>;
+
+class test{
+    public:
+    random_device rd;
+    mt19937 gen{rd()};//擬似乱数
+    uniform_real_distribution<double> dist{-100.0,100.0};
+    uniform_int_distribution<int> dist_n{1,100};
+    Matrix A;
+    vector<double> b;
+    vector<double> b_test;
+    int n;
+
+    void make_test(){
+        n=dist_n(gen);
+        A.assign(n,vector<double>(n,0.0));
+        b.assign(n,0.0);
+        vector<double> sum2;
+        sum2.assign(n,0.0);
+        //対角優位行列Aをランダムに作成
+        for(int i=0;i<n;i++){
+            for(int j=0;j<n;j++){
+                //要素は[-100,100]の実数
+                if(i!=j){
+                    //非対角要素
+                    A[i][j]=dist(gen);
+                    sum2[i]+=abs(A[i][j]);
+                }
+            }
+            //対角要素
+            A[i][i]=sum2[i]+dist(gen)+101;
+        }
+        //ベクトルbをランダムに生成
+        for(int i=0;i<n;i++){
+            b[i]=dist(gen);
+        }
+    }
+
+    //事前条件
+    void previous_check(){
+        //サイズ確認
+        assert(A.size()==n);
+        for(int i=0;i<n;i++){
+            assert(A[i].size()==n);
+        }
+        assert(b.size()==n);
+    }
+
+    //実行
+    vector<double> execute(){
+        return solve(A,b);
+    }
+
+    //事後条件
+    void post_check(vector<double> x){
+        //サイズ確認
+        assert(A.size()==n);
+        for(int i=0;i<n;i++){
+            assert(A[i].size()==n);
+        }
+        assert(b.size()==n);
+        b_test.assign(n,0.0);
+        for(int i=0;i<n;i++){
+            for(int j=0;j<n;j++){
+                b_test[i]+=A[i][j]*x[j];
+            }
+            assert(abs(b[i]-b_test[i])<1e-10);//誤差を少し許し検算(浮動小数点誤差を許容)
+        }
+    }
+};
+
+
+int main(){
+    test Test;
+    //100回のテスト
+    for(int i=0;i<100;i++){
+        vector<double> x;
+        Test.make_test();
+        Test.previous_check();
+        x=Test.execute();
+        Test.post_check(x);
+    }
+    cout<<"Test Passed."<<endl;
+}
+
+
+
+
+
