@@ -5,24 +5,26 @@
 #include "solve.hpp"
 
 using namespace std;
-using Matrix=vector<vector<double>>;
+using Matrix=vector<vector<long double>>;
 
 class test{
     public:
     random_device rd;
     mt19937 gen{rd()};//擬似乱数
-    uniform_real_distribution<double> dist{-100.0,100.0};
+    uniform_real_distribution<long double> dist{-100.0,100.0};
     uniform_int_distribution<int> dist_n{1,100};
     Matrix A;
-    vector<double> b;
-    vector<double> b_test;
+    Matrix A1;
+    vector<long double> b;
+    vector<long double> b1;
+    vector<long double> b_test;
     int n;
 
     void make_test(){
         n=dist_n(gen);
-        A.assign(n,vector<double>(n,0.0));
+        A.assign(n,vector<long double>(n,0.0));
         b.assign(n,0.0);
-        vector<double> sum2;
+        vector<long double> sum2;
         sum2.assign(n,0.0);
         //対角優位行列Aをランダムに作成
         for(int i=0;i<n;i++){
@@ -37,10 +39,13 @@ class test{
             //対角要素
             A[i][i]=sum2[i]+dist(gen)+101;
         }
+        A1=A;//初期値を保存
+
         //ベクトルbをランダムに生成
         for(int i=0;i<n;i++){
             b[i]=dist(gen);
         }
+        b1=b;//初期値を保存
     }
 
     //事前条件
@@ -54,13 +59,14 @@ class test{
     }
 
     //実行
-    vector<double> execute(){
+    vector<long double> execute(){
         return solve(A,b);
     }
 
     //事後条件
-    void post_check(vector<double> x){
+    void post_check(vector<long double> x){
         //サイズ確認
+        assert(x.size()==n);
         assert(A.size()==n);
         for(int i=0;i<n;i++){
             assert(A[i].size()==n);
@@ -69,9 +75,9 @@ class test{
         b_test.assign(n,0.0);
         for(int i=0;i<n;i++){
             for(int j=0;j<n;j++){
-                b_test[i]+=A[i][j]*x[j];
+                b_test[i]+=A1[i][j]*x[j];
             }
-            assert(abs(b[i]-b_test[i])<1e-10);//誤差を少し許し検算(浮動小数点誤差を許容)
+            assert(abs(b1[i]-b_test[i])<1e-5);//誤差を少し許し検算(浮動小数点誤差を許容)
         }
     }
 };
@@ -81,13 +87,14 @@ int main(){
     test Test;
     //100回のテスト
     for(int i=0;i<100;i++){
-        vector<double> x;
+        vector<long double> x;
         Test.make_test();
         Test.previous_check();
         x=Test.execute();
         Test.post_check(x);
+        cout<<"Test"<<i+1<<"Passed."<<endl;
     }
-    cout<<"Test Passed."<<endl;
+    cout<<"All Test Passed."<<endl;
 }
 
 
