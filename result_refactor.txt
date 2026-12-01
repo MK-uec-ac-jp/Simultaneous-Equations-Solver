@@ -1,0 +1,101 @@
+Test001Passed.(No exact solution).
+Test002Passed.
+Test003Passed.
+Test004Passed.(No exact solution).
+Test005Passed.(No exact solution).
+Test006Passed.
+Test007Passed.(No exact solution).
+Test008Passed.(No exact solution).
+Test009Passed.(No exact solution).
+Test010Passed.(No exact solution).
+Test011Passed.
+Test012Passed.
+Test013Passed.(No exact solution).
+Test014Passed.(No exact solution).
+Test015Passed.(No exact solution).
+Test016Passed.(No exact solution).
+Test017Passed.
+Test018Passed.
+Test019Passed.(No exact solution).
+Test020Passed.
+Test021Passed.
+Test022Passed.
+Test023Passed.(No exact solution).
+Test024Passed.
+Test025Passed.(No exact solution).
+Test026Passed.(No exact solution).
+Test027Passed.(No exact solution).
+Test028Passed.
+Test029Passed.(No exact solution).
+Test030Passed.
+Test031Passed.(No exact solution).
+Test032Passed.(No exact solution).
+Test033Passed.(No exact solution).
+Test034Passed.(No exact solution).
+Test035Passed.
+Test036Passed.
+Test037Passed.(No exact solution).
+Test038Passed.
+Test039Passed.(No exact solution).
+Test040Passed.(No exact solution).
+Test041Passed.
+Test042Passed.(No exact solution).
+Test043Passed.(No exact solution).
+Test044Passed.(No exact solution).
+Test045Passed.(No exact solution).
+Test046Passed.(No exact solution).
+Test047Passed.(No exact solution).
+Test048Passed.
+Test049Passed.(No exact solution).
+Test050Passed.
+Test051Passed.
+Test052Passed.
+Test053Passed.(No exact solution).
+Test054Passed.(No exact solution).
+Test055Passed.(No exact solution).
+Test056Passed.(No exact solution).
+Test057Passed.(No exact solution).
+Test058Passed.
+Test059Passed.(No exact solution).
+Test060Passed.(No exact solution).
+Test061Passed.
+Test062Passed.(No exact solution).
+Test063Passed.(No exact solution).
+Test064Passed.(No exact solution).
+Test065Passed.(No exact solution).
+Test066Passed.(No exact solution).
+Test067Passed.
+Test068Passed.
+Test069Passed.(No exact solution).
+Test070Passed.(No exact solution).
+Test071Passed.(No exact solution).
+Test072Passed.
+Test073Passed.
+Test074Passed.
+Test075Passed.
+Test076Passed.(No exact solution).
+Test077Passed.(No exact solution).
+Test078Passed.(No exact solution).
+Test079Passed.(No exact solution).
+Test080Passed.(No exact solution).
+Test081Passed.(No exact solution).
+Test082Passed.
+Test083Passed.(No exact solution).
+Test084Passed.
+Test085Passed.(No exact solution).
+Test086Passed.
+Test087Passed.
+Test088Passed.(No exact solution).
+Test089Passed.(No exact solution).
+Test090Passed.(No exact solution).
+Test091Passed.
+Test092Passed.(No exact solution).
+Test093Passed.
+Test094Passed.(No exact solution).
+Test095Passed.(No exact solution).
+Test096Passed.(No exact solution).
+Test097Passed.
+Test098Passed.
+Test099Passed.(No exact solution).
+Test100Passed.
+All Test Passed.

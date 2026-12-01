@@ -1,5 +1,7 @@
 #include<iostream>
+#include<iomanip>
 #include<vector>
+#include<optional>
 #include<cassert>
 #include<random>
 #include "solve.hpp"
@@ -27,7 +29,7 @@ class test{
         vector<long double> sum2;
         sum2.assign(n,0.0);
         //対角優位行列Aをランダムに作成
-        for(int i=0;i<n;i++){
+        /*for(int i=0;i<n;i++){
             for(int j=0;j<n;j++){
                 //要素は[-100,100]の実数
                 if(i!=j){
@@ -38,6 +40,19 @@ class test{
             }
             //対角要素
             A[i][i]=sum2[i]+dist(gen)+101;
+        }*/
+
+        //正則行列でないものもテストに含める
+        for(int i=0;i<n;i++){
+            if(i!=0&&dist_n(gen)%50==0){
+                for(int j=0;j<n;j++){
+                    A[i][j]=A[i-1][j];
+                }
+            }else{
+                for(int j=0;j<n;j++){
+                    A[i][j]=dist(gen);
+                }
+            }
         }
         A1=A;//初期値を保存
 
@@ -59,14 +74,15 @@ class test{
     }
 
     //実行
-    vector<long double> execute(){
+    optional<vector<long double>> execute(){
         return solve(A,b);
     }
 
     //事後条件
-    void post_check(vector<long double> x){
+    void post_check(optional<vector<long double>> x){
         //サイズ確認
-        assert(x.size()==n);
+        if(x.has_value()){
+        assert(x->size()==n);
         assert(A.size()==n);
         for(int i=0;i<n;i++){
             assert(A[i].size()==n);
@@ -75,10 +91,11 @@ class test{
         b_test.assign(n,0.0);
         for(int i=0;i<n;i++){
             for(int j=0;j<n;j++){
-                b_test[i]+=A1[i][j]*x[j];
+                b_test[i]+=A1[i][j]*(*x)[j];
             }
             assert(abs(b1[i]-b_test[i])<1e-5);//誤差を少し許し検算(浮動小数点誤差を許容)
         }
+    }
     }
 };
 
@@ -87,16 +104,19 @@ int main(){
     test Test;
     //100回のテスト
     for(int i=0;i<100;i++){
-        vector<long double> x;
+        optional<vector<long double>> x;
         Test.make_test();
         Test.previous_check();
         x=Test.execute();
-        Test.post_check(x);
-        cout<<"Test"<<i+1<<"Passed."<<endl;
+        if(x.has_value()){
+            Test.post_check(x);
+            cout<<"Test"<<setfill('0')<<setw(3)<<i+1<<"Passed."<<endl;
+        }else{
+            cout<<"Test"<<setfill('0')<<setw(3)<<i+1<<"Passed.(No exact solution)."<<endl;
+        }
     }
     cout<<"All Test Passed."<<endl;
 }
-
 
 
 
